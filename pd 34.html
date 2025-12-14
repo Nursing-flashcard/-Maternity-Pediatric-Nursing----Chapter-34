@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maternity & Pediatric Nursing - Chapter 34 Flashcards</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 95vh;
+            max-height: 95vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8B0000, #FF6B6B);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z" fill="white"/></svg>');
+        }
+        
+        .header h1 {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .header .subtitle {
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .progress {
+            background: #8B0000;
+            height: 8px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #8B0000, #FF6B6B);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .flashcard {
+            padding: clamp(10px, 3vw, 20px);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f8f9fa;
+            overflow-y: auto;
+        }
+        
+        .question-container {
+            display: flex;
+            gap: clamp(10px, 2vw, 15px);
+            align-items: flex-start;
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+        
+        .question-icon {
+            background: linear-gradient(135deg, #8B0000, #FF6B6B);
+            color: white;
+            width: clamp(35px, 8vw, 50px);
+            height: clamp(35px, 8vw, 50px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(139, 0, 0, 0.3);
+        }
+        
+        .question {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            line-height: 1.6;
+            color: #2c3e50;
+            flex-grow: 1;
+            font-weight: 500;
+        }
+        
+        .multiple-select-indicator {
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+            white-space: nowrap;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(6px, 1.5vw, 10px);
+            margin-bottom: clamp(10px, 2vw, 20px);
+            flex: 1;
+        }
+        
+        .option {
+            padding: clamp(10px, 2vw, 14px) clamp(12px, 2.5vw, 18px);
+            border: 2px solid #ffebee;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: clamp(8px, 1.5vw, 10px);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .option:hover {
+            background: #ffebee;
+            border-color: #FF6B6B;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .option-letter {
+            background: #ffebee;
+            color: #2c3e50;
+            width: clamp(24px, 5vw, 28px);
+            height: clamp(24px, 5vw, 28px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+        }
+        
+        /* CORRECT - ALWAYS GREEN */
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .option.correct .option-letter {
+            background: #28a745;
+            color: white;
+        }
+        
+        /* INCORRECT - ALWAYS RED */
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .feedback {
+            padding: clamp(12px, 2.5vw, 16px);
+            border-radius: 12px;
+            margin-bottom: clamp(10px, 2vw, 16px);
+            display: none;
+            align-items: center;
+            gap: clamp(8px, 1.5vw, 12px);
+            font-weight: 500;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: clamp(1.2rem, 3vw, 1.4rem);
+            flex-shrink: 0;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(12px, 2.5vw, 16px) clamp(16px, 3vw, 24px);
+            background: #ffebee;
+            border-top: 1px solid #ffcdd2;
+            flex-shrink: 0;
+        }
+        
+        .counter {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .btn {
+            padding: clamp(10px, 2vw, 12px) clamp(15px, 2.5vw, 20px);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1vw, 8px);
+            font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8B0000, #FF6B6B);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(139, 0, 0, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #FF6B6B, #8B0000);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 107, 107, 0.3);
+        }
+        
+        .rationale {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid #ffd43b;
+            border-radius: 12px;
+            padding: clamp(12px, 2.5vw, 16px);
+            margin-top: clamp(8px, 1.5vw, 12px);
+            display: none;
+        }
+        
+        .rationale.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .rationale h4 {
+            color: #856404;
+            margin-bottom: clamp(6px, 1.2vw, 10px);
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1.2vw, 8px);
+            font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+        }
+        
+        .rationale p {
+            color: #856404;
+            line-height: 1.6;
+            font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats {
+            display: flex;
+            gap: clamp(8px, 1.5vw, 15px);
+            justify-content: center;
+            margin-top: clamp(4px, 1vw, 10px);
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            background: rgba(255,255,255,0.2);
+            padding: clamp(5px, 1vw, 6px) clamp(8px, 1.8vw, 12px);
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+            white-space: nowrap;
+        }
+        
+        /* Cancel selection button */
+        .cancel-selection {
+            background: linear-gradient(135deg, #8B0000, #c92a2a);
+            color: white;
+            margin: 0 auto clamp(10px, 2vw, 15px) auto;
+            display: none;
+        }
+        
+        .cancel-selection:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(139, 0, 0, 0.3);
+        }
+        
+        .cancel-selection.show {
+            display: flex;
+        }
+        
+        /* Study mode controls */
+        .study-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .study-btn {
+            padding: 8px 16px;
+            border: 2px solid #8B0000;
+            background: white;
+            color: #8B0000;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .study-btn.active {
+            background: #8B0000;
+            color: white;
+        }
+        
+        .study-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(139, 0, 0, 0.2);
+        }
+        
+        /* Multiple select instructions */
+        .multiple-select-instructions {
+            text-align: center;
+            color: #8B0000;
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .score-display {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👶 Maternity & Pediatric Nursing - Chapter 34</h1>
+            <div class="subtitle">Caring for the Special Needs Child | 27 Questions</div>
+            <div class="stats">
+                <div class="stat">📚 Test Bank Questions</div>
+                <div class="stat">🎯 Detailed Rationales</div>
+                <div class="stat">🔢 Multiple-Answer Questions</div>
+                <div class="stat">↩️ Cancel Wrong Answers</div>
+            </div>
+            <div class="score-display" id="scoreDisplay">Score: 0/27</div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="flashcard">
+            <div class="study-controls">
+                <button class="study-btn active" id="allQuestionsBtn" onclick="setStudyMode('all')">All Questions</button>
+                <button class="study-btn" id="multipleSelectBtn" onclick="setStudyMode('multiple')">Multiple-Select Only</button>
+                <button class="study-btn" id="singleSelectBtn" onclick="setStudyMode('single')">Single-Select Only</button>
+                <button class="study-btn" id="incorrectBtn" onclick="setStudyMode('incorrect')">Review Incorrect</button>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-icon">?</div>
+                <div class="question" id="question"></div>
+                <div class="multiple-select-indicator" id="multipleSelectIndicator" style="display: none;">Multiple Answers</div>
+            </div>
+            
+            <div class="multiple-select-instructions" id="multipleSelectInstructions" style="display: none;">
+                💡 Select ALL correct answers - This question has multiple correct options
+            </div>
+            
+            <div class="options" id="options"></div>
+            
+            <!-- Cancel Selection Button - Only shows for wrong answers -->
+            <button class="btn cancel-selection" id="cancelBtn" onclick="cancelSelection()">
+                ↩️ Cancel Selection
+            </button>
+            
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>💡 Rationale:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+                ⬅️ Previous
+            </button>
+            <div class="counter" id="counter">1/27</div>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "1. The nurse is caring for medically fragile children in a hospital setting. What nursing role has the greatest impact on the child and family when caring for this population?",
+                options: [
+                    "Teacher",
+                    "Advocate",
+                    "Coordinator",
+                    "Caregiver"
+                ],
+                correct: 0,
+                rationale: "As a teacher, the nurse empowers families with knowledge and skills to care for their medically fragile child, promoting independence and confidence. While advocacy, coordination, and caregiving are important, education has the most lasting impact on family ability to manage complex care needs."
+            },
+            {
+                question: "2. The nurse is teaching a group of parents with premature infants about the various medical and developmental problems that may occur. The nurse determines that additional teaching is needed when the group identifies which of the following as a problem?",
+                options: [
+                    "Sudden infant death syndrome",
+                    "Hydrocephalus",
+                    "Peptic ulcer",
+                    "Bronchopulmonary dysplasia"
+                ],
+                correct: 2,
+                rationale: "Peptic ulcers are not typically associated with prematurity. Common problems in premature infants include SIDS (higher risk), hydrocephalus (especially with IVH), and bronchopulmonary dysplasia (chronic lung disease). Gastroesophageal reflux is more common than peptic ulcers in preemies."
+            },
+            {
+                question: "3. The nurse is caring for a toddler with special needs. Which of the following developmental tasks related to toddlerhood might be delayed in the child with special needs?",
+                options: [
+                    "Developing body image",
+                    "Developing peer relationships",
+                    "Developing language and motor skills",
+                    "Learning through sensorimotor exploration"
+                ],
+                correct: 2,
+                rationale: "Children with special needs often experience delays in language and motor skill development due to physical, cognitive, or sensory impairments. Body image and peer relationships develop later in childhood. Sensorimotor exploration may be limited by physical constraints but is not specifically a delayed developmental task."
+            },
+            {
+                question: "4. The nurse is providing home care for a 1-year-old girl who is technologically dependent. Which intervention will best support the family process?",
+                options: [
+                    "Finding an integrated health program for the family",
+                    "Teaching modifications of the medical regimen for vacation",
+                    "Assessing family expectations for the special needs child",
+                    "Creating schedules for therapies and interventions"
+                ],
+                correct: 3,
+                rationale: "Creating structured schedules helps families manage the complex care requirements of technologically dependent children, reducing stress and ensuring all needs are met. While other interventions are helpful, organization through scheduling provides practical support for daily family functioning."
+            },
+            {
+                question: "5. The nurse is caring for families with vulnerable child syndrome. Which of the following situations would be most likely to predispose the family to this condition?",
+                options: [
+                    "Having a postterm infant",
+                    "Having an infant who is reluctant to feed properly",
+                    "Having a child diagnosed with leukemia at age 10",
+                    "Having a child with juvenile diabetes"
+                ],
+                correct: 1,
+                rationale: "Vulnerable child syndrome occurs when parents perceive their child as especially vulnerable to illness or death, often following a serious illness or concerning symptom. Feeding difficulties in infancy can trigger excessive parental anxiety and overprotection. Chronic conditions diagnosed later may not create the same perception of vulnerability."
+            },
+            {
+                question: "6. A 7-year-old boy has reentered the hospital for the second time in a month. Which intervention is particularly important at this time?",
+                options: [
+                    "Assessing his parents' coping abilities",
+                    "Seeking his parents' input about their child's needs",
+                    "Educating his family about the procedure",
+                    "Notifying the care team about his hospitalization"
+                ],
+                correct: 0,
+                rationale: "Frequent hospitalizations stress family coping mechanisms. Assessing parental coping is priority to identify need for additional support. Parent input, education, and team notification are important but secondary to assessing the family's emotional resources and resilience."
+            },
+            {
+                question: "7. The nurse is caring for a special needs infant. Which intervention will be most important in helping the child reach her maximum developmental potential?",
+                options: [
+                    "Directing her parents to an early intervention program",
+                    "Monitoring her progress in elementary school",
+                    "Serving on an individualized education program committee",
+                    "Preparing a plan for her to transition to college"
+                ],
+                correct: 0,
+                rationale: "Early intervention (birth to 3 years) is critical for maximizing developmental outcomes in children with special needs. School monitoring and IEP involvement come later. College transition planning is premature for an infant and not the most important intervention for developmental potential."
+            },
+            {
+                question: "8. The nurse is caring for a 4-year-old girl with special care needs in the hospital. Which intervention would have the most positive effect on this child?",
+                options: [
+                    "Taking her on an adventure down the hall",
+                    "Helping her do a simple craft project",
+                    "Introducing her to children in the playroom",
+                    "Limiting the staff providing care for her"
+                ],
+                correct: 0,
+                rationale: "For a hospitalized preschooler, novel experiences and environmental exploration provide stimulation and normalize the hospital experience. While crafts and socialization are beneficial, adventure and exploration align with developmental needs for autonomy and mastery. Consistent caregivers are important but limiting staff may not be practical."
+            },
+            {
+                question: "9. The nurse is caring for infants having the condition failure to thrive (FTT). Which of the following infants would be at high risk for this condition? Select all answers that apply.",
+                options: [
+                    "A newborn baby with tetralogy of Fallot",
+                    "An infant with a cleft palate",
+                    "An infant born to a diabetic mother",
+                    "An infant born to an impoverished mother",
+                    "An infant with bronchopulmonary dysplasia",
+                    "An infant born to a teenage mother"
+                ],
+                correct: [0, 1, 3, 4],
+                rationale: "High risk for FTT includes: congenital heart defects (increased calorie needs, fatigue), cleft palate (feeding difficulties), poverty (food insecurity, limited resources), and chronic lung disease (increased metabolic demands). Maternal diabetes and teenage motherhood are risk factors but not as strongly associated with FTT."
+            },
+            {
+                question: "10. The nurse is weighing an underweight infant diagnosed with failure to thrive (FTT) and notes that the baby does not make eye contact and is less active than the other infants. What would be a probable cause for the FTT related to the infant's body language?",
+                options: [
+                    "Congenital heart defect",
+                    "Cleft palate",
+                    "Gastroesophageal reflux disease",
+                    "Maternal abuse"
+                ],
+                correct: 3,
+                rationale: "Avoidance of eye contact, decreased activity, and lack of social engagement suggest psychosocial deprivation or neglect, which can cause non-organic FTT. Organic causes (heart defects, cleft palate, GERD) typically don't affect social responsiveness in this way unless severe."
+            },
+            {
+                question: "11. Which of the following would be least appropriate to include in the discharge plan for a medically fragile child?",
+                options: [
+                    "Assisting with referrals for financial support",
+                    "Arranging for necessary care equipment and supplies",
+                    "Assessing the family's home environment",
+                    "Encouraging passive caregiving"
+                ],
+                correct: 3,
+                rationale: "Encouraging passive caregiving undermines family empowerment and competence. Discharge planning should promote active family involvement in care. Financial assistance, equipment arrangements, and home assessment are appropriate components of comprehensive discharge planning."
+            },
+            {
+                question: "12. The nurse is looking into the Individuals with Disabilities Education Improvement Act (IDEA) of 2004 to help provide resources for a client with multiple chronic diseases. Which of the following are mandates of this legislation? Select all answers that apply.",
+                options: [
+                    "The law mandates government-funded care coordination and special education for children up to 8 years of age.",
+                    "This early intervention program is a state-funded program run at the federal level.",
+                    "This federal law allows each state to define 'developmental disability' differently.",
+                    "An evaluation of the child's physical, language, emotional, and social capabilities is performed to determine eligibility.",
+                    "The primary care nurse manages the developmental services and special education that the child requires.",
+                    "The goal is to maintain a natural environment, so most services occur in the home or day care center."
+                ],
+                correct: [2, 3, 5],
+                rationale: "IDEA features include: state flexibility in defining disabilities, comprehensive evaluation for eligibility, and services in natural environments (home, childcare). The law covers children 0-21 years, provides federal funding to states, and involves multidisciplinary teams (not just primary care nurses) in service coordination."
+            },
+            {
+                question: "13. The nurse is reviewing the Adolescent Health Transition Project (AHTP)-recommended schedule for transition planning. According to the schedule, at what age should the nurse explore health care financing for young adults?",
+                options: [
+                    "12 years old",
+                    "14 years old",
+                    "17 years old",
+                    "19 years old"
+                ],
+                correct: 2,
+                rationale: "AHTP recommends exploring health care financing options at age 17, as adolescents approach adulthood and need to understand insurance coverage, Medicaid waivers, and other financial aspects of adult care. Earlier ages focus on self-care skills and decision-making preparation."
+            },
+            {
+                question: "14. The nurse is caring for a 14-year-old girl with special health needs. What is the priority intervention for this child?",
+                options: [
+                    "Encouraging the parents to promote the child's self-care",
+                    "Assessing the child for signs of depression",
+                    "Discussing how her care will change as she grows",
+                    "Monitoring for compliance with treatment"
+                ],
+                correct: 2,
+                rationale: "For adolescents with special needs, discussing future care transitions is priority to prepare for adulthood. While self-care promotion, depression screening, and compliance monitoring are important, transition planning addresses developmental needs for autonomy and future orientation."
+            },
+            {
+                question: "15. The nurse is helping a 20-year-old woman transition to adult care. Which of the following would be the most important role of the nurse following a successful transition?",
+                options: [
+                    "Teacher",
+                    "Consultant",
+                    "Care provider",
+                    "Advocate"
+                ],
+                correct: 1,
+                rationale: "After successful transition to adult care, the pediatric nurse shifts to a consultant role, providing information and support as needed rather than direct care. The adult care team assumes primary teaching, care provision, and advocacy roles."
+            },
+            {
+                question: "16. The nurse is coordinating home care for a 3-year-old girl with special care needs. Which approach provides the greatest benefit to the family of this child?",
+                options: [
+                    "Asking the father for his observations on his daughter's progress",
+                    "The nurse adjusting her office schedule to be available",
+                    "Urging parents to arrange respite care whenever possible",
+                    "Monitoring the mother for depression"
+                ],
+                correct: 1,
+                rationale: "Flexibility and accessibility of the nurse (adjusting schedule) demonstrates commitment and provides practical support for family needs. While father involvement, respite care, and maternal mental health monitoring are important, nurse availability addresses immediate family concerns and builds trust."
+            },
+            {
+                question: "17. The nurse caring for young children in a hospice setting is aware of the following statistics related to the occurrence of death in children. Which one of the following statements accurately reflects one of these statistics?",
+                options: [
+                    "Each year, about 50,000 children die in the United States; of those, about 15,000 are infants.",
+                    "It is unusual for a child's chronic illness to progress to the point of becoming a terminal illness.",
+                    "Despite strides made, diabetes remains the leading cause of death from disease in all children older than the age of 1 year.",
+                    "Congenital defects and traumatic injuries are the most common causes of diseases leading to death."
+                ],
+                correct: 3,
+                rationale: "Congenital anomalies and injuries (accidents, homicide, suicide) are leading causes of childhood death. Approximately 53,000 children die annually in US, with about 23,000 infants. Many chronic illnesses (cancer, genetic disorders) can become terminal. Cancer, not diabetes, is leading disease cause of death after infancy."
+            },
+            {
+                question: "18. The nurse is providing home care for the family of an 8-year-old boy who is dying of leukemia. Which action will be most supportive to the parents of the child?",
+                options: [
+                    "Encouraging organ and tissue donation",
+                    "Being patient with parental indecision",
+                    "Getting prior authorization for treatments",
+                    "Explaining how anorexia is a natural process"
+                ],
+                correct: 1,
+                rationale: "Patience with parental indecision demonstrates respect for their grieving process and decision-making capacity. Organ donation discussion requires sensitive timing. Prior authorization is administrative. Explaining anorexia may be perceived as dismissive of parental concerns."
+            },
+            {
+                question: "19. The nurse is providing palliative care for a 9-year-old boy in hospice. Which is unique to hospice care for children?",
+                options: [
+                    "Encouraging visits from friends and family",
+                    "Educating parents about terminal dehydration",
+                    "Prolonging treatment that might possibly help",
+                    "Treating constipation to relieve abdominal pain"
+                ],
+                correct: 2,
+                rationale: "Pediatric hospice may continue treatments with potential benefit while focusing on comfort, unlike adult hospice which typically discontinues curative treatments. Family visits, dehydration education, and symptom management occur in both adult and pediatric hospice."
+            },
+            {
+                question: "20. When providing care to a dying child and his family, which of the following would be most important?",
+                options: [
+                    "Focusing on the family as the unit of care",
+                    "Teaching the family appropriate care measures",
+                    "Offering the child support and encouragement",
+                    "Assisting the parents in decision making"
+                ],
+                correct: 0,
+                rationale: "Family-centered care is fundamental in pediatric palliative care, recognizing the family as the primary support system and decision-maker. While teaching, child support, and decision assistance are important, they are components of comprehensive family-centered care."
+            },
+            {
+                question: "21. The parents of an 11-year-old boy who is dying from cancer are concerned that he is not eating. Which intervention would serve both the parents' and child's needs?",
+                options: [
+                    "Urging the child to eat one good meal per day",
+                    "Serving small meals of things the child likes",
+                    "Straightening up around the child before meals",
+                    "Administering antiemetics as ordered for nausea"
+                ],
+                correct: 1,
+                rationale: "Serving preferred foods in small portions addresses parental concern about nutrition while respecting the child's decreased appetite and preferences. Forcing meals increases stress. Environmental preparation and antiemetics are helpful but don't directly address the parental concern about eating."
+            },
+            {
+                question: "22. The nurse is caring for terminally ill children in a hospital setting. With which of the following children would the nurse consult regarding the continuation or withdrawal of treatment?",
+                options: [
+                    "A 4-year-old with an inoperable brain tumor",
+                    "A 5-year-old with kidney failure",
+                    "A 6-year-old with life-threatening injuries",
+                    "A 7-year-old with end-stage leukemia"
+                ],
+                correct: 3,
+                rationale: "A 7-year-old with end-stage leukemia has likely experienced prolonged illness and treatment, making discussions about treatment goals appropriate. Younger children or those with sudden conditions may have different decision-making contexts. Developmentally, school-age children can participate in discussions about their care."
+            },
+            {
+                question: "23. The nurse is caring for a child involved in an automobile accident whose family has been informed that the child is brain dead. Which of the following teachings might the nurse provide the family regarding organ donation?",
+                options: [
+                    "The nurse should ask about organ donation when the family is informed of their child's condition.",
+                    "The nurse should explain that written consent is necessary for the organ donation.",
+                    "The nurse should make sure the parents know that procurement of organs may mar their child's appearance.",
+                    "The nurse should make sure the parents know that they will be responsible for expenses related to organ procurement."
+                ],
+                correct: 1,
+                rationale: "Written consent is required for organ donation. The request should come from trained personnel at an appropriate time, not immediately upon notification of brain death. Organ procurement does not typically disfigure the body, and families are not charged for donation-related costs."
+            },
+            {
+                question: "24. The nurse is caring for a preschool child who is receiving palliative care for end-stage cancer. Which of the following would be the focus of age-appropriate interventions for this child?",
+                options: [
+                    "Providing unconditional love and trust",
+                    "Providing a familiar and consistent routine",
+                    "Teaching the child that death is not punishment",
+                    "Providing specific, honest details of death"
+                ],
+                correct: 2,
+                rationale: "Preschoolers may interpret death as punishment for misbehavior. Reassuring them that death is not punishment addresses magical thinking characteristic of this age. Unconditional love and routine are important but not specific to palliative care. Specific death details may be overwhelming for preschoolers."
+            },
+            {
+                question: "25. The nurse is caring for a 5-year-old boy who is terminally ill. Which intervention would best meet the needs of this dying child?",
+                options: [
+                    "Offer the child decision-making opportunities.",
+                    "Provide the child with specific details.",
+                    "Assure the child that he did nothing wrong.",
+                    "Act as a confidant for the child's concerns."
+                ],
+                correct: 2,
+                rationale: "Preschoolers may believe illness is punishment for bad behavior. Reassurance that they did nothing wrong addresses this developmental concern. Decision-making is more appropriate for older children. Specific details may be frightening. While confidentiality is important, reassurance about causation is priority."
+            },
+            {
+                question: "26. Which of the following would the nurse include in the plan of care for a dying child with pain?",
+                options: [
+                    "Administering analgesics as needed",
+                    "Using measures the nurse finds comforting",
+                    "Playing the television or radio so the child can hear it",
+                    "Changing the child's position frequently but gently"
+                ],
+                correct: 3,
+                rationale: "Gentle position changes prevent discomfort from immobility without causing additional pain. PRN analgesics may not provide consistent pain control. Comfort measures should be based on child preferences, not nurse preferences. Auditory stimulation should be at child's comfort level."
+            },
+            {
+                question: "27. When describing organ donation to the family of a dying child, which of the following would the nurse include in the discussion?",
+                options: [
+                    "Telling them that further harm may occur to the child through the process",
+                    "Tell them that their cultural and religious beliefs will be considered",
+                    "Including this topic in the discussion of impending death",
+                    "Informing the family that organ donation will delay the funeral"
+                ],
+                correct: 1,
+                rationale: "Respecting cultural and religious beliefs is essential in organ donation discussions. The process does not cause harm to the deceased. Discussion timing should be separate from death notification. Organ donation typically does not delay funeral arrangements significantly."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let score = 0;
+        let answers = Array(questions.length).fill(null);
+        let incorrectQuestions = [];
+        let studyMode = 'all'; // 'all', 'multiple', 'single', 'incorrect'
+        let filteredQuestions = [...questions];
+
+        function updateScoreDisplay() {
+            const correctCount = questions.reduce((count, question, index) => {
+                if (answers[index] === null || answers[index] === undefined) return count;
+                
+                if (Array.isArray(question.correct)) {
+                    const selected = answers[index] || [];
+                    const allCorrect = question.correct.every(c => selected.includes(c));
+                    const noIncorrect = selected.every(s => question.correct.includes(s));
+                    return allCorrect && noIncorrect ? count + 1 : count;
+                } else {
+                    return answers[index] === question.correct ? count + 1 : count;
+                }
+            }, 0);
+            
+            document.getElementById('scoreDisplay').textContent = `Score: ${correctCount}/${questions.length}`;
+            return correctCount;
+        }
+
+        function setStudyMode(mode) {
+            studyMode = mode;
+            
+            // Update button states
+            document.querySelectorAll('.study-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(mode + 'Btn').classList.add('active');
+            
+            // Filter questions based on mode
+            switch(mode) {
+                case 'all':
+                    filteredQuestions = [...questions];
+                    break;
+                case 'multiple':
+                    filteredQuestions = questions.filter(q => Array.isArray(q.correct) && q.correct.length > 1);
+                    break;
+                case 'single':
+                    filteredQuestions = questions.filter(q => !Array.isArray(q.correct) || q.correct.length === 1);
+                    break;
+                case 'incorrect':
+                    filteredQuestions = questions.filter((_, index) => incorrectQuestions.includes(index));
+                    if (filteredQuestions.length === 0) {
+                        alert('No incorrect questions to review yet!');
+                        filteredQuestions = [...questions];
+                    }
+                    break;
+            }
+            
+            currentQuestion = 0;
+            loadQuestion();
+        }
+
+        function isMultipleSelectQuestion(question) {
+            return Array.isArray(question.correct) && question.correct.length > 1;
+        }
+
+        function loadQuestion() {
+            if (filteredQuestions.length === 0) {
+                document.getElementById('question').textContent = "No questions available for the selected study mode.";
+                document.getElementById('options').innerHTML = '';
+                document.getElementById('counter').textContent = `0/0`;
+                return;
+            }
+
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            document.getElementById('question').textContent = question.question;
+            document.getElementById('counter').textContent = `${currentQuestion + 1}/${filteredQuestions.length}`;
+            
+            // Update progress bar
+            const progress = ((currentQuestion + 1) / filteredQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            // Show/hide multiple select indicators
+            const isMultiple = isMultipleSelectQuestion(question);
+            document.getElementById('multipleSelectIndicator').style.display = isMultiple ? 'block' : 'none';
+            document.getElementById('multipleSelectInstructions').style.display = isMultiple ? 'block' : 'none';
+            
+            // Load options
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionElement.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Reset feedback and rationale
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').className = 'rationale';
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = currentQuestion === filteredQuestions.length - 1 ? 'Finish ➡️' : 'Next ➡️';
+            
+            // Check if we have a stored answer for this question
+            const storedAnswer = answers[originalIndex];
+            document.getElementById('nextBtn').disabled = storedAnswer === null || storedAnswer === undefined;
+            
+            // Reset cancel button visibility
+            document.getElementById('cancelBtn').classList.remove('show');
+            
+            // If this question was already answered, show the answer
+            if (storedAnswer !== null && storedAnswer !== undefined) {
+                if (Array.isArray(storedAnswer)) {
+                    // Multiple selection question
+                    storedAnswer.forEach(index => {
+                        selectOption(index, true);
+                    });
+                } else {
+                    // Single selection question
+                    selectOption(storedAnswer, true);
+                }
+            }
+            
+            // Update score display
+            updateScoreDisplay();
+        }
+
+        function selectOption(index, fromMemory = false) {
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            // Check if this is a multiple selection question
+            if (isMultipleSelectQuestion(question)) {
+                // Multiple selection logic
+                if (!fromMemory) {
+                    if (!answers[originalIndex]) {
+                        answers[originalIndex] = [];
+                    }
+                    
+                    const optionIndex = answers[originalIndex].indexOf(index);
+                    if (optionIndex === -1) {
+                        answers[originalIndex].push(index);
+                    } else {
+                        answers[originalIndex].splice(optionIndex, 1);
+                    }
+                }
+                
+                highlightSelectedOptions();
+                showFeedbackForMultiple();
+                
+                // Enable next button if at least one option is selected
+                document.getElementById('nextBtn').disabled = !answers[originalIndex] || answers[originalIndex].length === 0;
+                updateScoreDisplay();
+                return;
+            }
+            
+            // Single selection logic
+            if (selectedOption !== null && !fromMemory) return;
+            
+            if (!fromMemory) {
+                selectedOption = index;
+                answers[originalIndex] = index;
+            }
+            
+            highlightSelectedOption(index);
+            showFeedback(index);
+            
+            // Enable next button
+            document.getElementById('nextBtn').disabled = false;
+            updateScoreDisplay();
+        }
+
+        function highlightSelectedOption(index) {
+            const options = document.querySelectorAll('.option');
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            options.forEach((option, i) => {
+                option.classList.remove('correct', 'incorrect');
+                
+                if (i === index) {
+                    // ALWAYS show correct answers in GREEN
+                    if (i === question.correct) {
+                        option.classList.add('correct');
+                        if (!answers[originalIndex]) score++;
+                        document.getElementById('cancelBtn').classList.remove('show');
+                        
+                        // Remove from incorrect questions if it was there
+                        const incorrectIndex = incorrectQuestions.indexOf(originalIndex);
+                        if (incorrectIndex > -1) {
+                            incorrectQuestions.splice(incorrectIndex, 1);
+                        }
+                    } else {
+                        // ALWAYS show incorrect answers in RED
+                        option.classList.add('incorrect');
+                        // Also highlight the correct answer in GREEN
+                        options[question.correct].classList.add('correct');
+                        document.getElementById('cancelBtn').classList.add('show');
+                        
+                        // Add to incorrect questions
+                        if (!incorrectQuestions.includes(originalIndex)) {
+                            incorrectQuestions.push(originalIndex);
+                        }
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOptions() {
+            const options = document.querySelectorAll('.option');
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            const selectedIndices = answers[originalIndex] || [];
+            
+            // First, highlight ALL correct answers in GREEN
+            question.correct.forEach(correctIndex => {
+                options[correctIndex].classList.add('correct');
+            });
+            
+            // Then, highlight selected options
+            options.forEach((option, i) => {
+                if (selectedIndices.includes(i)) {
+                    // If selected but incorrect, highlight in RED
+                    if (!question.correct.includes(i)) {
+                        option.classList.add('incorrect');
+                    }
+                }
+            });
+            
+            // Check if answer is correct and update score/tracking
+            const allCorrectSelected = question.correct.every(c => selectedIndices.includes(c));
+            const noIncorrectSelected = selectedIndices.every(s => question.correct.includes(s));
+            
+            if (allCorrectSelected && noIncorrectSelected) {
+                if (!answers[originalIndex]) score++;
+                // Remove from incorrect questions
+                const incorrectIndex = incorrectQuestions.indexOf(originalIndex);
+                if (incorrectIndex > -1) {
+                    incorrectQuestions.splice(incorrectIndex, 1);
+                }
+            } else {
+                // Add to incorrect questions
+                if (!incorrectQuestions.includes(originalIndex)) {
+                    incorrectQuestions.push(originalIndex);
+                }
+            }
+        }
+
+        function cancelSelection() {
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            selectedOption = null;
+            answers[originalIndex] = null;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            document.getElementById('cancelBtn').classList.remove('show');
+            document.getElementById('nextBtn').disabled = true;
+            
+            // Update score display
+            updateScoreDisplay();
+        }
+
+        function showFeedback(index) {
+            const question = filteredQuestions[currentQuestion];
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            if (index === question.correct) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! Well done.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                feedbackText.textContent = `Incorrect. The right answer is: ${String.fromCharCode(65 + question.correct)}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = question.rationale;
+            rationale.classList.add('show');
+        }
+
+        function showFeedbackForMultiple() {
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            const selectedIndices = answers[originalIndex] || [];
+            const allCorrectSelected = question.correct.every(c => selectedIndices.includes(c));
+            const noIncorrectSelected = selectedIndices.every(s => question.correct.includes(s));
+            
+            if (allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! All right answers selected.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                const correctLetters = question.correct.map(c => String.fromCharCode(65 + c)).join(', ');
+                feedbackText.textContent = `Incorrect. The right answers are: ${correctLetters}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = question.rationale;
+            rationale.classList.add('show');
+        }
+
+        function nextCard() {
+            if (currentQuestion < filteredQuestions.length - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                loadQuestion();
+            } else {
+                const correctCount = updateScoreDisplay();
+                
+                alert(`Quiz completed! Your score: ${correctCount}/${questions.length}\nIncorrect questions: ${incorrectQuestions.length}`);
+                
+                if (studyMode === 'incorrect' && incorrectQuestions.length > 0) {
+                    // Continue with incorrect questions
+                    filteredQuestions = questions.filter((_, index) => incorrectQuestions.includes(index));
+                    currentQuestion = 0;
+                    loadQuestion();
+                } else {
+                    // Reset to all questions
+                    currentQuestion = 0;
+                    selectedOption = null;
+                    score = 0;
+                    answers = Array(questions.length).fill(null);
+                    filteredQuestions = [...questions];
+                    setStudyMode('all');
+                }
+            }
+        }
+
+        function previousCard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                const question = filteredQuestions[currentQuestion];
+                const originalIndex = questions.indexOf(question);
+                selectedOption = answers[originalIndex];
+                loadQuestion();
+            }
+        }
+
+        // Initialize the app
+        loadQuestion();
+    </script>
+</body>
+</html>
